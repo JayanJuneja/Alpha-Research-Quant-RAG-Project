@@ -5,13 +5,14 @@ Tests cover: parsing, chunking, enrichment, retrieval, and integration.
 Run with: make test
 """
 
-import pytest
 from pathlib import Path
 
+import pytest
 
 # ============================================================
 # Parser Tests
 # ============================================================
+
 
 class TestTXTParser:
     """Tests for plain text parser."""
@@ -30,11 +31,13 @@ class TestTXTParser:
 
     def test_parser_supported_extensions(self):
         from src.ingestion.parsers.text_parsers import TXTParser
+
         parser = TXTParser()
         assert ".txt" in parser.supported_extensions
 
     def test_parser_rejects_wrong_extension(self, tmp_path):
         from src.ingestion.parsers.text_parsers import TXTParser
+
         parser = TXTParser()
         pdf_path = tmp_path / "test.pdf"
         pdf_path.write_text("fake")
@@ -43,6 +46,7 @@ class TestTXTParser:
 
     def test_parser_rejects_missing_file(self):
         from src.ingestion.parsers.text_parsers import TXTParser
+
         parser = TXTParser()
         with pytest.raises(FileNotFoundError):
             parser.parse(Path("/nonexistent/file.txt"))
@@ -64,6 +68,7 @@ class TestMarkdownParser:
 
     def test_extracts_title(self, sample_markdown_path):
         from src.ingestion.parsers.text_parsers import MarkdownParser
+
         parser = MarkdownParser()
         doc = parser.parse(sample_markdown_path)
         assert "NVIDIA" in doc.metadata.title
@@ -85,6 +90,7 @@ class TestPDFParser:
 
     def test_pdf_metadata(self, sample_pdf_path):
         from src.ingestion.parsers.pdf_parser import PDFParser
+
         parser = PDFParser()
         doc = parser.parse(sample_pdf_path)
         assert doc.metadata.file_size_bytes > 0
@@ -94,12 +100,13 @@ class TestPDFParser:
 # Chunking Tests
 # ============================================================
 
+
 class TestRecursiveChunker:
     """Tests for recursive text chunking."""
 
     def test_chunks_text(self, sample_text_path):
-        from src.ingestion.parsers.text_parsers import TXTParser
         from src.ingestion.chunking.chunkers import RecursiveChunker
+        from src.ingestion.parsers.text_parsers import TXTParser
 
         parser = TXTParser()
         doc = parser.parse(sample_text_path)
@@ -112,8 +119,8 @@ class TestRecursiveChunker:
         assert all(c.content.strip() for c in chunks)
 
     def test_chunk_size_respected(self, sample_text_path):
-        from src.ingestion.parsers.text_parsers import TXTParser
         from src.ingestion.chunking.chunkers import RecursiveChunker
+        from src.ingestion.parsers.text_parsers import TXTParser
 
         parser = TXTParser()
         doc = parser.parse(sample_text_path)
@@ -131,8 +138,8 @@ class TestFinancialChunker:
     """Tests for finance-aware chunking."""
 
     def test_preserves_structure(self, sample_text_path):
-        from src.ingestion.parsers.text_parsers import TXTParser
         from src.ingestion.chunking.chunkers import FinancialChunker
+        from src.ingestion.parsers.text_parsers import TXTParser
 
         parser = TXTParser()
         doc = parser.parse(sample_text_path)
@@ -144,8 +151,8 @@ class TestFinancialChunker:
         assert all(c.document_id == doc.document_id for c in chunks)
 
     def test_chunk_metadata(self, sample_text_path):
-        from src.ingestion.parsers.text_parsers import TXTParser
         from src.ingestion.chunking.chunkers import FinancialChunker
+        from src.ingestion.parsers.text_parsers import TXTParser
 
         parser = TXTParser()
         doc = parser.parse(sample_text_path)
@@ -163,6 +170,7 @@ class TestFinancialChunker:
 # ============================================================
 # Enrichment Tests
 # ============================================================
+
 
 class TestMetricExtractor:
     """Tests for financial metric extraction."""
@@ -248,6 +256,7 @@ class TestSentimentAnalyzer:
 # Retrieval Tests
 # ============================================================
 
+
 class TestBM25Retriever:
     """Tests for sparse keyword retrieval."""
 
@@ -285,6 +294,7 @@ class TestBM25Retriever:
 # ============================================================
 # Integration Tests
 # ============================================================
+
 
 class TestIngestionPipeline:
     """Tests for the end-to-end ingestion pipeline."""

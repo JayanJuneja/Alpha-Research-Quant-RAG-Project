@@ -15,8 +15,7 @@ def render_sidebar(pipeline) -> str:
 
         if pipeline.is_ready:
             st.markdown(
-                f"🟢 **Ready** — {pipeline.document_count} docs, "
-                f"{pipeline.chunk_count} chunks"
+                f"🟢 **Ready** — {pipeline.document_count} docs, {pipeline.chunk_count} chunks"
             )
         else:
             st.markdown("🟡 **No Documents Loaded**")

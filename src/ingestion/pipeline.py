@@ -9,14 +9,14 @@ from pathlib import Path
 from typing import Any
 
 from config.logging_config import get_logger, new_correlation_id
-from src.ingestion.chunking.chunkers import Chunk, FinancialChunker, get_chunker
+from src.ingestion.chunking.chunkers import Chunk, get_chunker
 from src.ingestion.enrichment.financial_enrichment import (
     FinancialMetric,
     MetricExtractor,
     SentimentAnalyzer,
     SentimentResult,
 )
-from src.ingestion.parsers.base_parser import BaseParser, DocumentType, ParsedDocument
+from src.ingestion.parsers.base_parser import BaseParser, ParsedDocument
 from src.ingestion.parsers.docx_parser import DOCXParser
 from src.ingestion.parsers.pdf_parser import PDFParser
 from src.ingestion.parsers.sec_filing_parser import SECFilingParser
@@ -76,10 +76,7 @@ class IngestionPipeline:
         # 3. Enrich
         metrics = self.metric_extractor.extract(document.full_text)
         sentiment = self.sentiment_analyzer.analyze(document.full_text)
-        logger.info(
-            f"Enriched: {len(metrics)} metrics, "
-            f"sentiment={sentiment.score:.3f}"
-        )
+        logger.info(f"Enriched: {len(metrics)} metrics, sentiment={sentiment.score:.3f}")
 
         result = IngestionResult(
             document=document,
@@ -89,8 +86,7 @@ class IngestionPipeline:
         )
 
         logger.info(
-            f"Ingestion complete: {path.name} → "
-            f"{len(chunks)} chunks, {len(metrics)} metrics",
+            f"Ingestion complete: {path.name} → {len(chunks)} chunks, {len(metrics)} metrics",
             extra={"correlation_id": cid},
         )
 
@@ -113,9 +109,7 @@ class IngestionPipeline:
         parser = self.parsers.get(ext)
         if parser is None:
             supported = ", ".join(self.parsers.keys())
-            raise ValueError(
-                f"Unsupported file type '{ext}'. Supported: {supported}"
-            )
+            raise ValueError(f"Unsupported file type '{ext}'. Supported: {supported}")
         return parser
 
     @property

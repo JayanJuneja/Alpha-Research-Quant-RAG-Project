@@ -8,9 +8,8 @@ This is what makes AlphaResearch a finance tool, not a generic chatbot.
 
 import re
 from pathlib import Path
-from typing import Any
 
-from bs4 import BeautifulSoup, NavigableString
+from bs4 import BeautifulSoup
 
 from config.logging_config import get_logger
 from src.ingestion.parsers.base_parser import (
@@ -46,9 +45,7 @@ SEC_SECTIONS_10K = {
     "ITEM 15": "Exhibits and Financial Statement Schedules",
 }
 
-ITEM_PATTERN = re.compile(
-    r"(?:ITEM|Item)\s+(\d+[A-Za-z]?)[\.\:\s]+(.+?)(?:\n|$)", re.IGNORECASE
-)
+ITEM_PATTERN = re.compile(r"(?:ITEM|Item)\s+(\d+[A-Za-z]?)[\.\:\s]+(.+?)(?:\n|$)", re.IGNORECASE)
 TABLE_TAG_PATTERN = re.compile(r"<table", re.IGNORECASE)
 
 
@@ -91,8 +88,7 @@ class SECFilingParser(BaseParser):
         metadata.word_count = len(raw_text.split())
 
         logger.info(
-            f"Parsed SEC filing {path.name}: {len(sections)} sections, "
-            f"{metadata.word_count} words",
+            f"Parsed SEC filing {path.name}: {len(sections)} sections, {metadata.word_count} words",
             extra={"doc_id": doc_id, "filing_type": filing_type},
         )
 
@@ -145,9 +141,7 @@ class SECFilingParser(BaseParser):
         match = re.search(r"(?:CIK|Central Index Key)[:\s#]+(\d{7,10})", text, re.IGNORECASE)
         return match.group(1) if match else ""
 
-    def _extract_sections(
-        self, soup: BeautifulSoup, filing_type: str
-    ) -> list[DocumentSection]:
+    def _extract_sections(self, soup: BeautifulSoup, filing_type: str) -> list[DocumentSection]:
         """Extract structured sections from the filing."""
         sections: list[DocumentSection] = []
         text = soup.get_text(separator="\n")
@@ -173,7 +167,7 @@ class SECFilingParser(BaseParser):
                 item_key = f"ITEM {match.group(1).upper()}"
                 item_title = match.group(2).strip()
 
-                section_text = text[match.start():end].strip()
+                section_text = text[match.start() : end].strip()
                 section_text = self._clean_text(section_text)
 
                 if len(section_text) < 50:

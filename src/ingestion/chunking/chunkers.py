@@ -321,9 +321,7 @@ class FinancialChunker(BaseChunker):
                 current_text = candidate
             else:
                 if current_text:
-                    chunk = self._create_chunk(
-                        current_text, document, idx, 0, section
-                    )
+                    chunk = self._create_chunk(current_text, document, idx, 0, section)
                     if is_footnote:
                         chunk.metadata["is_footnote"] = True
                     chunks.append(chunk)
@@ -337,9 +335,7 @@ class FinancialChunker(BaseChunker):
 
                 # If single paragraph exceeds chunk_size, sentence-split it
                 if len(current_text) > self.chunk_size:
-                    sentence_chunks = self._split_by_sentences(
-                        current_text, document, section, idx
-                    )
+                    sentence_chunks = self._split_by_sentences(current_text, document, section, idx)
                     chunks.extend(sentence_chunks)
                     idx += len(sentence_chunks)
                     current_text = ""
@@ -373,16 +369,12 @@ class FinancialChunker(BaseChunker):
                 current = candidate
             else:
                 if current.strip():
-                    chunks.append(
-                        self._create_chunk(current.strip(), document, idx, 0, section)
-                    )
+                    chunks.append(self._create_chunk(current.strip(), document, idx, 0, section))
                     idx += 1
                 current = sentence
 
         if current.strip() and len(current.strip()) >= self.min_chunk_size:
-            chunks.append(
-                self._create_chunk(current.strip(), document, idx, 0, section)
-            )
+            chunks.append(self._create_chunk(current.strip(), document, idx, 0, section))
 
         return chunks
 

@@ -5,7 +5,7 @@ Swappable providers demonstrate good architecture — interviewers notice this.
 """
 
 from abc import ABC, abstractmethod
-from typing import Generator
+from collections.abc import Generator
 
 from config.logging_config import get_logger
 from config.settings import settings
@@ -114,8 +114,7 @@ class AnthropicClient(BaseLLMClient):
             temperature=temperature,
             max_tokens=max_tokens,
         ) as stream:
-            for text in stream.text_stream:
-                yield text
+            yield from stream.text_stream
 
 
 def get_llm_client(provider: str | None = None) -> BaseLLMClient:

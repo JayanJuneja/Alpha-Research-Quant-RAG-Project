@@ -6,7 +6,6 @@ Usage:
 """
 
 import argparse
-import json
 import sys
 import time
 from pathlib import Path
@@ -14,7 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
 from config.logging_config import get_logger
-from src.evaluation.evaluator import EvalReport, EvalSample, RAGEvaluator, load_eval_dataset
+from src.evaluation.evaluator import EvalReport, RAGEvaluator, load_eval_dataset
 
 logger = get_logger(__name__)
 

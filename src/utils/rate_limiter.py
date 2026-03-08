@@ -31,9 +31,9 @@ class TokenBucketRateLimiter:
     """
 
     def __init__(self, rate: float, burst: int = 10):
-        self.rate = rate                    # Tokens added per second
-        self.burst = burst                  # Max bucket capacity
-        self._tokens = float(burst)         # Current token count
+        self.rate = rate  # Tokens added per second
+        self.burst = burst  # Max bucket capacity
+        self._tokens = float(burst)  # Current token count
         self._last_refill = time.monotonic()
         self._lock = threading.Lock()
 

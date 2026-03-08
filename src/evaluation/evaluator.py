@@ -62,10 +62,7 @@ class EvalResult:
             "context_precision": 0.25,
             "context_recall": 0.2,
         }
-        return sum(
-            getattr(self, metric) * weight
-            for metric, weight in weights.items()
-        )
+        return sum(getattr(self, metric) * weight for metric, weight in weights.items())
 
 
 @dataclass
@@ -145,7 +142,8 @@ class RAGEvaluator:
     def _check_ragas(self) -> bool:
         """Check if RAGAS is available."""
         try:
-            import ragas
+            import ragas  # noqa: F401
+
             return True
         except ImportError:
             logger.warning("RAGAS not installed. Using fallback metrics.")
@@ -215,9 +213,7 @@ class RAGEvaluator:
             return self._evaluate_with_ragas(
                 question, generated_answer, ground_truth, retrieved_contexts
             )
-        return self._evaluate_fallback(
-            question, generated_answer, ground_truth, retrieved_contexts
-        )
+        return self._evaluate_fallback(question, generated_answer, ground_truth, retrieved_contexts)
 
     def _evaluate_with_ragas(
         self,
@@ -236,12 +232,14 @@ class RAGEvaluator:
             faithfulness,
         )
 
-        dataset = Dataset.from_dict({
-            "question": [question],
-            "answer": [generated_answer],
-            "ground_truth": [ground_truth],
-            "contexts": [retrieved_contexts],
-        })
+        dataset = Dataset.from_dict(
+            {
+                "question": [question],
+                "answer": [generated_answer],
+                "ground_truth": [ground_truth],
+                "contexts": [retrieved_contexts],
+            }
+        )
 
         try:
             result = evaluate(
@@ -314,14 +312,10 @@ class RAGEvaluator:
             answer_relevancy=min(relevancy, 1.0),
             context_precision=min(precision, 1.0),
             context_recall=min(recall, 1.0),
-            citation_accuracy=self._compute_citation_accuracy(
-                generated_answer, retrieved_contexts
-            ),
+            citation_accuracy=self._compute_citation_accuracy(generated_answer, retrieved_contexts),
         )
 
-    def _compute_citation_accuracy(
-        self, answer: str, contexts: list[str]
-    ) -> float:
+    def _compute_citation_accuracy(self, answer: str, contexts: list[str]) -> float:
         """Custom metric: Are cited claims actually in the context?"""
         import re
 
@@ -331,7 +325,8 @@ class RAGEvaluator:
 
         context_text = " ".join(contexts).lower()
         accurate = sum(
-            1 for cite in citations
+            1
+            for cite in citations
             if any(word in context_text for word in cite.lower().split()[:3])
         )
 

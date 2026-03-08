@@ -8,13 +8,14 @@ enabling uniform downstream processing regardless of source format.
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from datetime import datetime
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 
-class DocumentType(str, Enum):
+class DocumentType(StrEnum):
     """Supported document types."""
+
     PDF = "pdf"
     DOCX = "docx"
     TXT = "txt"
@@ -38,8 +39,8 @@ class DocumentMetadata:
     # Finance-specific metadata
     company_name: str = ""
     ticker_symbol: str = ""
-    filing_type: str = ""          # 10-K, 10-Q, 8-K
-    fiscal_period: str = ""        # FY2024, Q3 2024
+    filing_type: str = ""  # 10-K, 10-Q, 8-K
+    fiscal_period: str = ""  # FY2024, Q3 2024
     cik_number: str = ""
 
     # Processing metadata
@@ -53,7 +54,7 @@ class DocumentSection:
     """A section of a parsed document with positional metadata."""
 
     content: str
-    section_type: str = "body"     # header, body, table, footnote, toc
+    section_type: str = "body"  # header, body, table, footnote, toc
     page_number: int | None = None
     section_title: str = ""
     metadata: dict[str, Any] = field(default_factory=dict)

@@ -4,8 +4,9 @@ AlphaResearch — Streamlit Application Entry Point
 A clean, professional UI for the quantitative finance RAG system.
 """
 
-import streamlit as st
 from pathlib import Path
+
+import streamlit as st
 
 # Page config — must be first Streamlit command
 st.set_page_config(
@@ -16,7 +17,8 @@ st.set_page_config(
 )
 
 # Custom CSS for professional look
-st.markdown("""
+st.markdown(
+    """
 <style>
     /* Global font and color overrides */
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
@@ -172,7 +174,9 @@ st.markdown("""
         font-weight: 500;
     }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 
 def init_session_state():
@@ -188,6 +192,7 @@ def get_pipeline():
     """Get or create the pipeline instance."""
     if st.session_state.pipeline is None:
         from src.pipeline import AlphaResearchPipeline
+
         st.session_state.pipeline = AlphaResearchPipeline(
             enable_reranker=True,
         )
@@ -211,7 +216,7 @@ def render_sidebar():
         if pipeline.is_ready:
             st.markdown(
                 f'<span class="status-ready">● System Ready</span> '
-                f'— {pipeline.document_count} docs, {pipeline.chunk_count} chunks',
+                f"— {pipeline.document_count} docs, {pipeline.chunk_count} chunks",
                 unsafe_allow_html=True,
             )
         else:
@@ -256,7 +261,9 @@ def render_sidebar():
 def render_chat_page():
     """Render the main research chat interface."""
     st.markdown("## 💬 Research Chat")
-    st.caption("Ask questions about your loaded financial documents. Answers are grounded with citations.")
+    st.caption(
+        "Ask questions about your loaded financial documents. Answers are grounded with citations."
+    )
 
     pipeline = get_pipeline()
 
@@ -271,9 +278,7 @@ def render_chat_page():
                 if msg.get("citations"):
                     with st.expander(f"📎 Sources ({len(msg['citations'])} citations)"):
                         for i, cite in enumerate(msg["citations"], 1):
-                            st.markdown(
-                                f"**[{i}]** {cite['source']} → {cite.get('section', '')}"
-                            )
+                            st.markdown(f"**[{i}]** {cite['source']} → {cite.get('section', '')}")
                             if cite.get("excerpt"):
                                 st.caption(f"_{cite['excerpt']}_")
 
@@ -293,10 +298,12 @@ def render_chat_page():
                     "fetch SEC filings first."
                 )
                 st.markdown(response_text)
-                st.session_state.messages.append({
-                    "role": "assistant",
-                    "content": response_text,
-                })
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": response_text,
+                    }
+                )
             else:
                 with st.spinner("Researching..."):
                     response = pipeline.query(
@@ -314,18 +321,22 @@ def render_chat_page():
                             st.markdown(f"**[{i}]** {cite.source_title} → {cite.section}")
                             if cite.excerpt:
                                 st.caption(f"_{cite.excerpt}_")
-                            citations_data.append({
-                                "source": cite.source_title,
-                                "section": cite.section,
-                                "page": cite.page,
-                                "excerpt": cite.excerpt,
-                            })
+                            citations_data.append(
+                                {
+                                    "source": cite.source_title,
+                                    "section": cite.section,
+                                    "page": cite.page,
+                                    "excerpt": cite.excerpt,
+                                }
+                            )
 
-                st.session_state.messages.append({
-                    "role": "assistant",
-                    "content": response.answer,
-                    "citations": citations_data,
-                })
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": response.answer,
+                        "citations": citations_data,
+                    }
+                )
 
 
 def render_documents_page():
@@ -376,6 +387,7 @@ def render_documents_page():
 
         if ticker and st.button("🔍 Search Filings", use_container_width=True):
             from src.data_sources.sec_edgar import SECEdgarClient
+
             client = SECEdgarClient()
 
             with st.spinner(f"Searching {filing_type} filings for {ticker}..."):
@@ -390,7 +402,7 @@ def render_documents_page():
                             f"({filing.filing_date})"
                         )
                     with col_b:
-                        if st.button(f"Import", key=f"import_{filing.accession_number}"):
+                        if st.button("Import", key=f"import_{filing.accession_number}"):
                             with st.spinner("Downloading and processing..."):
                                 path = client.download_filing(filing)
                                 if path:
@@ -409,16 +421,23 @@ def render_documents_page():
     if docs:
         for doc in docs:
             with st.container():
-                st.markdown(f"""
+                st.markdown(
+                    f"""
                 <div class="doc-card">
-                    <div class="doc-title">{doc['title']}</div>
+                    <div class="doc-title">{doc["title"]}</div>
                     <div class="doc-meta">
-                        {doc['type'].upper()} · {doc['word_count']:,} words ·
-                        {doc['chunk_count']} chunks · {doc['metrics_found']} metrics
-                        {f" · Sentiment: {doc['sentiment_score']:.2f}" if doc.get('sentiment_score') else ""}
+                        {doc["type"].upper()} · {doc["word_count"]:,} words ·
+                        {doc["chunk_count"]} chunks · {doc["metrics_found"]} metrics
+                        {
+                        f" · Sentiment: {doc['sentiment_score']:.2f}"
+                        if doc.get("sentiment_score")
+                        else ""
+                    }
                     </div>
                 </div>
-                """, unsafe_allow_html=True)
+                """,
+                    unsafe_allow_html=True,
+                )
     else:
         st.info("No documents loaded. Upload files or import SEC filings above.")
 
@@ -442,8 +461,10 @@ def render_analytics_page():
             for i, metric in enumerate(result.metrics):
                 with cols[i % len(cols)]:
                     value_display = (
-                        f"${metric.value:,.0f}" if metric.unit == "USD"
-                        else f"{metric.value:.1f}%" if metric.unit == "%"
+                        f"${metric.value:,.0f}"
+                        if metric.unit == "USD"
+                        else f"{metric.value:.1f}%"
+                        if metric.unit == "%"
                         else f"{metric.value}"
                     )
                     st.metric(
@@ -476,6 +497,7 @@ def render_evaluation_page():
     eval_path = Path("data/eval_datasets/results.json")
     if eval_path.exists():
         import json
+
         with open(eval_path) as f:
             report = json.load(f)
 
@@ -499,6 +521,7 @@ def render_evaluation_page():
         results = report.get("per_sample_results", [])
         if results:
             import pandas as pd
+
             df = pd.DataFrame(results)
             st.dataframe(df, use_container_width=True, hide_index=True)
     else:

@@ -15,10 +15,9 @@ from pathlib import Path
 from typing import Any
 
 from config.logging_config import get_logger, new_correlation_id
-from config.settings import settings
 from src.generation.synthesizer import RAGResponse, ResponseSynthesizer
 from src.ingestion.pipeline import IngestionPipeline, IngestionResult
-from src.retrieval.hybrid_retriever import HybridRetriever, RetrievalResult
+from src.retrieval.hybrid_retriever import HybridRetriever
 from src.retrieval.vector_store import VectorStore
 
 logger = get_logger(__name__)
@@ -148,8 +147,7 @@ class AlphaResearchPipeline:
         )
 
         logger.info(
-            f"Generated response: {len(response.answer)} chars, "
-            f"{response.source_count} sources",
+            f"Generated response: {len(response.answer)} chars, {response.source_count} sources",
             extra={"correlation_id": cid},
         )
 

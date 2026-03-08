@@ -1,8 +1,9 @@
 """Evaluation page — RAGAS metrics dashboard and retrieval quality analysis."""
 
 import json
-import streamlit as st
 from pathlib import Path
+
+import streamlit as st
 
 
 def render(pipeline):
@@ -39,11 +40,12 @@ def render(pipeline):
         results = report.get("per_sample_results", [])
         if results:
             import pandas as pd
+
             df = pd.DataFrame(results)
             st.dataframe(
-                df.style.background_gradient(cmap="RdYlGn", subset=[
-                    c for c in df.columns if c != "question"
-                ]),
+                df.style.background_gradient(
+                    cmap="RdYlGn", subset=[c for c in df.columns if c != "question"]
+                ),
                 use_container_width=True,
                 hide_index=True,
             )

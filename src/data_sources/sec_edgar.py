@@ -5,11 +5,9 @@ Fetches 10-K, 10-Q, and 8-K filings by ticker symbol or CIK number.
 Uses the free EDGAR Full-Text Search API (no API key required).
 """
 
-import re
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
 import httpx
 
@@ -161,10 +159,7 @@ class SECEdgarClient:
             for i in range(min(len(forms), 100)):
                 if forms[i] == filing_type and len(results) < count:
                     accession_clean = accessions[i].replace("-", "")
-                    doc_url = (
-                        f"{self.ARCHIVE_URL}/{cik_padded}/{accession_clean}"
-                        f"/{primary_docs[i]}"
-                    )
+                    doc_url = f"{self.ARCHIVE_URL}/{cik_padded}/{accession_clean}/{primary_docs[i]}"
 
                     results.append(
                         FilingInfo(
@@ -245,7 +240,6 @@ class SECEdgarClient:
                     data = response.json()
                     hits = data.get("hits", {}).get("hits", [])
                     if hits:
-                        entity_name = hits[0].get("_source", {}).get("entity_name", "")
                         # Try to extract CIK from the hit
                         cik = hits[0].get("_source", {}).get("file_num", "")
                         if cik:

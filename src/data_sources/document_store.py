@@ -10,7 +10,6 @@ No need for PostgreSQL when you're not running a multi-user service.
 
 import json
 import sqlite3
-from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -113,9 +112,17 @@ class DocumentStore:
                     word_count, chunk_count, metadata_json)
                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                 (
-                    document_id, title, document_type, source_path,
-                    company_name, ticker_symbol, filing_type, fiscal_period,
-                    word_count, chunk_count, json.dumps(metadata or {}),
+                    document_id,
+                    title,
+                    document_type,
+                    source_path,
+                    company_name,
+                    ticker_symbol,
+                    filing_type,
+                    fiscal_period,
+                    word_count,
+                    chunk_count,
+                    json.dumps(metadata or {}),
                 ),
             )
 
@@ -175,9 +182,7 @@ class DocumentStore:
     def get_all_documents(self) -> list[dict]:
         """Get all documents."""
         with self._connect() as conn:
-            rows = conn.execute(
-                "SELECT * FROM documents ORDER BY created_at DESC"
-            ).fetchall()
+            rows = conn.execute("SELECT * FROM documents ORDER BY created_at DESC").fetchall()
             return [dict(r) for r in rows]
 
     def get_metrics(self, document_id: str) -> list[dict]:

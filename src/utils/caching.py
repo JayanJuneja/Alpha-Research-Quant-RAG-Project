@@ -11,9 +11,7 @@ Why cache matters:
 """
 
 import hashlib
-import json
 import time
-from functools import lru_cache
 from pathlib import Path
 from typing import Any
 

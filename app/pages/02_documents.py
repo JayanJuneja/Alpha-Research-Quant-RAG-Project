@@ -1,7 +1,8 @@
 """Documents page — upload, manage, and import SEC filings."""
 
-import streamlit as st
 from pathlib import Path
+
+import streamlit as st
 
 
 def render(pipeline):
@@ -51,6 +52,7 @@ def render(pipeline):
 
         if ticker and st.button("🔍 Search SEC EDGAR", use_container_width=True):
             from src.data_sources.sec_edgar import SECEdgarClient
+
             client = SECEdgarClient()
 
             with st.spinner(f"Searching {filing_type} filings for {ticker}..."):
@@ -92,9 +94,9 @@ def render(pipeline):
                         f"{doc['chunk_count']} chunks"
                     )
                 with col2:
-                    st.metric("Metrics", doc['metrics_found'])
+                    st.metric("Metrics", doc["metrics_found"])
                 with col3:
-                    score = doc.get('sentiment_score', 0)
+                    score = doc.get("sentiment_score", 0)
                     color = "🟢" if score > 0.05 else "🔴" if score < -0.05 else "🟡"
                     st.metric("Sentiment", f"{color} {score:.2f}")
     else:

@@ -6,7 +6,9 @@ import streamlit as st
 def render(pipeline):
     """Render the research chat interface."""
     st.markdown("## 💬 Research Chat")
-    st.caption("Ask questions about your loaded financial documents. Answers are grounded with citations.")
+    st.caption(
+        "Ask questions about your loaded financial documents. Answers are grounded with citations."
+    )
 
     # Chat history display
     for msg in st.session_state.get("messages", []):
@@ -51,15 +53,19 @@ def render(pipeline):
                             st.markdown(f"**[{i}]** {cite.source_title} → {cite.section}")
                             if cite.excerpt:
                                 st.caption(f"_{cite.excerpt[:120]}_")
-                            citations_data.append({
-                                "source": cite.source_title,
-                                "section": cite.section,
-                                "page": cite.page,
-                                "excerpt": cite.excerpt[:150],
-                            })
+                            citations_data.append(
+                                {
+                                    "source": cite.source_title,
+                                    "section": cite.section,
+                                    "page": cite.page,
+                                    "excerpt": cite.excerpt[:150],
+                                }
+                            )
 
-                st.session_state.messages.append({
-                    "role": "assistant",
-                    "content": response.answer,
-                    "citations": citations_data,
-                })
+                st.session_state.messages.append(
+                    {
+                        "role": "assistant",
+                        "content": response.answer,
+                        "citations": citations_data,
+                    }
+                )

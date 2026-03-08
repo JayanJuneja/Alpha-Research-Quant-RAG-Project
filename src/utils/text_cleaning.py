@@ -24,13 +24,16 @@ def normalize_unicode(text: str) -> str:
     text = unicodedata.normalize("NFKD", text)
     # Replace common smart quotes and dashes
     replacements = {
-        "\u2018": "'", "\u2019": "'",      # Smart single quotes
-        "\u201c": '"', "\u201d": '"',       # Smart double quotes
-        "\u2013": "-", "\u2014": "-",       # En/em dashes
-        "\u2026": "...",                     # Ellipsis
-        "\u00a0": " ",                       # Non-breaking space
-        "\u200b": "",                        # Zero-width space
-        "\ufeff": "",                        # BOM
+        "\u2018": "'",
+        "\u2019": "'",  # Smart single quotes
+        "\u201c": '"',
+        "\u201d": '"',  # Smart double quotes
+        "\u2013": "-",
+        "\u2014": "-",  # En/em dashes
+        "\u2026": "...",  # Ellipsis
+        "\u00a0": " ",  # Non-breaking space
+        "\u200b": "",  # Zero-width space
+        "\ufeff": "",  # BOM
     }
     for old, new in replacements.items():
         text = text.replace(old, new)
@@ -40,7 +43,8 @@ def normalize_unicode(text: str) -> str:
 def remove_control_characters(text: str) -> str:
     """Remove control characters except newlines and tabs."""
     return "".join(
-        ch for ch in text
+        ch
+        for ch in text
         if ch in ("\n", "\t", "\r") or not unicodedata.category(ch).startswith("C")
     )
 
@@ -69,7 +73,9 @@ def clean_sec_artifacts(text: str) -> str:
     # Remove SEC header/footer patterns
     text = re.sub(
         r"(?i)^\s*(?:form\s+\d+-\w+|page\s+\d+\s+of\s+\d+)\s*$",
-        "", text, flags=re.MULTILINE,
+        "",
+        text,
+        flags=re.MULTILINE,
     )
     return text
 

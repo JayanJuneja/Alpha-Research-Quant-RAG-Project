@@ -5,8 +5,9 @@ Takes retrieved chunks + query → produces grounded, cited answers.
 Includes conversational memory for follow-up questions.
 """
 
+from collections.abc import Generator
 from dataclasses import dataclass, field
-from typing import Any, Generator
+from typing import Any
 
 from config.logging_config import get_logger
 from config.prompts import (
@@ -247,19 +248,23 @@ class ResponseSynthesizer:
         # Comparison queries
         comparison_words = ["compare", "versus", "vs", "difference", "between"]
         if any(word in query_lower for word in comparison_words):
-            return QUERY_PROMPT_COMPARISON.format(
-                context=context, question=query
-            )
+            return QUERY_PROMPT_COMPARISON.format(context=context, question=query)
 
         # Metric/quantitative queries
         metric_words = [
-            "revenue", "income", "ebitda", "margin", "eps", "ratio",
-            "growth", "how much", "what was the", "calculate",
+            "revenue",
+            "income",
+            "ebitda",
+            "margin",
+            "eps",
+            "ratio",
+            "growth",
+            "how much",
+            "what was the",
+            "calculate",
         ]
         if any(word in query_lower for word in metric_words):
-            return QUERY_PROMPT_METRIC.format(
-                context=context, question=query
-            )
+            return QUERY_PROMPT_METRIC.format(context=context, question=query)
 
         # Default general Q&A
         return QUERY_PROMPT_TEMPLATE.format(
@@ -268,9 +273,7 @@ class ResponseSynthesizer:
             question=query,
         )
 
-    def _extract_citations(
-        self, results: list[RetrievalResult]
-    ) -> list[Citation]:
+    def _extract_citations(self, results: list[RetrievalResult]) -> list[Citation]:
         """Build citation objects from retrieval results."""
         citations = []
         seen_sources = set()

@@ -131,7 +131,7 @@ class TableExtractor:
 
     def extract_table(self, table_text: str) -> ExtractedTable:
         """Parse a table text block into a structured ExtractedTable."""
-        lines = [l for l in table_text.strip().split("\n") if l.strip()]
+        lines = [ln for ln in table_text.strip().split("\n") if ln.strip()]
         if not lines:
             return ExtractedTable(headers=[], rows=[])
 
@@ -169,12 +169,14 @@ class TableExtractor:
 
             is_total = bool(self.TOTAL_ROW_PATTERN.match(line))
 
-            rows.append(TableRow(
-                label=label,
-                values=values,
-                is_total=is_total,
-                indent_level=indent_level,
-            ))
+            rows.append(
+                TableRow(
+                    label=label,
+                    values=values,
+                    is_total=is_total,
+                    indent_level=indent_level,
+                )
+            )
 
         return ExtractedTable(headers=headers, rows=rows)
 

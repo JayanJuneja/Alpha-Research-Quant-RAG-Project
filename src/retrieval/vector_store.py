@@ -7,7 +7,6 @@ Uses sentence-transformers for embedding generation.
 
 import pickle
 from pathlib import Path
-from typing import Any
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
@@ -60,7 +59,8 @@ class VectorStore:
         if self._index is None:
             import faiss
 
-            self._index = faiss.IndexFlatIP(self.dimension)  # Inner product (cosine with normalized vectors)
+            # Inner product (cosine similarity with normalized vectors)
+            self._index = faiss.IndexFlatIP(self.dimension)
             logger.info(f"Created new FAISS index (dim={self.dimension})")
         return self._index
 
@@ -156,8 +156,9 @@ class VectorStore:
 
         logger.info(
             f"Vector search: '{query[:50]}...' → {len(results)} results "
-            f"(top score: {results[0][1]:.4f})" if results else
-            f"Vector search: '{query[:50]}...' → 0 results"
+            f"(top score: {results[0][1]:.4f})"
+            if results
+            else f"Vector search: '{query[:50]}...' → 0 results"
         )
 
         return results

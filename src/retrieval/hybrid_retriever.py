@@ -144,10 +144,7 @@ class CrossEncoderReranker:
         scores = self.model.predict(pairs)
 
         # Combine with chunks and sort
-        scored = [
-            (results[i][0], float(scores[i]))
-            for i in range(len(results))
-        ]
+        scored = [(results[i][0], float(scores[i])) for i in range(len(results))]
         scored.sort(key=lambda x: x[1], reverse=True)
 
         reranked = scored[:top_k]
@@ -155,7 +152,8 @@ class CrossEncoderReranker:
         logger.info(
             f"Reranked {len(results)} → {len(reranked)} results "
             f"(top score: {reranked[0][1]:.4f} → {reranked[-1][1]:.4f})"
-            if reranked else "Reranked: 0 results"
+            if reranked
+            else "Reranked: 0 results"
         )
 
         return reranked
@@ -296,10 +294,7 @@ class HybridRetriever:
         # Sort by RRF score
         sorted_ids = sorted(rrf_scores, key=rrf_scores.get, reverse=True)
 
-        return [
-            (chunk_map[cid], rrf_scores[cid])
-            for cid in sorted_ids
-        ]
+        return [(chunk_map[cid], rrf_scores[cid]) for cid in sorted_ids]
 
     def dense_only(self, query: str, top_k: int = 5) -> list[RetrievalResult]:
         """Dense-only retrieval (for comparison/evaluation)."""

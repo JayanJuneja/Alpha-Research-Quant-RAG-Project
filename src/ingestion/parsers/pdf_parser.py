@@ -31,9 +31,7 @@ HEADER_PATTERN = re.compile(
     r"^(?:ITEM\s+\d|PART\s+[IVX]+|Notes?\s+to|Management.s\s+Discussion)",
     re.IGNORECASE | re.MULTILINE,
 )
-PAGE_HEADER_FOOTER = re.compile(
-    r"^(?:Page\s+\d+|Table of Contents|\d+\s*$)", re.MULTILINE
-)
+PAGE_HEADER_FOOTER = re.compile(r"^(?:Page\s+\d+|Table of Contents|\d+\s*$)", re.MULTILINE)
 
 
 class PDFParser(BaseParser):
@@ -185,9 +183,7 @@ class PDFParser(BaseParser):
         # Check for tables (high density of numbers and financial terms)
         lines = text.strip().split("\n")
         if len(lines) >= 2:
-            table_line_count = sum(
-                1 for line in lines if TABLE_INDICATORS.search(line)
-            )
+            table_line_count = sum(1 for line in lines if TABLE_INDICATORS.search(line))
             if table_line_count / len(lines) > 0.5:
                 return "table"
 
@@ -207,9 +203,7 @@ class PDFParser(BaseParser):
 
         return "body"
 
-    def _merge_adjacent_sections(
-        self, sections: list[DocumentSection]
-    ) -> list[DocumentSection]:
+    def _merge_adjacent_sections(self, sections: list[DocumentSection]) -> list[DocumentSection]:
         """Merge adjacent sections of the same type on the same page."""
         if not sections:
             return sections

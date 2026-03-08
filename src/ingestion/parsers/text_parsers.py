@@ -38,10 +38,7 @@ class TXTParser(BaseParser):
         # Split on double newlines to create logical sections
         paragraphs = [p.strip() for p in re.split(r"\n{2,}", content) if p.strip()]
 
-        sections = [
-            DocumentSection(content=para, section_type="body")
-            for para in paragraphs
-        ]
+        sections = [DocumentSection(content=para, section_type="body") for para in paragraphs]
 
         metadata = DocumentMetadata(
             source_path=str(path),
@@ -104,8 +101,7 @@ class MarkdownParser(BaseParser):
         """Split markdown by headings into sections."""
         sections: list[DocumentSection] = []
         heading_positions = [
-            (m.start(), m.group(1), m.group(2))
-            for m in self.HEADING_PATTERN.finditer(content)
+            (m.start(), m.group(1), m.group(2)) for m in self.HEADING_PATTERN.finditer(content)
         ]
 
         if not heading_positions:
@@ -124,7 +120,10 @@ class MarkdownParser(BaseParser):
             )
 
             # Get body text after heading line
-            heading_line_end = content.index("\n", pos) + 1 if "\n" in content[pos:] else len(content)
+            if "\n" in content[pos:]:
+                heading_line_end = content.index("\n", pos) + 1
+            else:
+                heading_line_end = len(content)
             body = content[heading_line_end:end_pos].strip()
 
             sections.append(

@@ -3,8 +3,6 @@ Shared test fixtures for AlphaResearch test suite.
 """
 
 import pytest
-from pathlib import Path
-import tempfile
 
 
 @pytest.fixture
@@ -12,6 +10,7 @@ def sample_pdf_path(tmp_path):
     """Create a minimal test PDF."""
     try:
         import fitz
+
         doc = fitz.open()
         page = doc.new_page()
         page.insert_text(
@@ -93,7 +92,7 @@ def sample_chunks():
         Chunk(
             chunk_id="doc1_c0001",
             content="Apple reported total revenue of $394.3 billion in FY2024, "
-                    "a 2% increase from the prior year. Services revenue grew 14%.",
+            "a 2% increase from the prior year. Services revenue grew 14%.",
             document_id="doc1",
             document_title="AAPL 10-K 2024",
             source_path="/data/AAPL_10K_2024.pdf",
@@ -110,7 +109,7 @@ def sample_chunks():
         Chunk(
             chunk_id="doc1_c0002",
             content="Net income for FY2024 was $97.0 billion with diluted EPS of $6.13. "
-                    "Gross margin improved to 46.6% driven by favorable product mix.",
+            "Gross margin improved to 46.6% driven by favorable product mix.",
             document_id="doc1",
             document_title="AAPL 10-K 2024",
             source_path="/data/AAPL_10K_2024.pdf",
@@ -127,7 +126,7 @@ def sample_chunks():
         Chunk(
             chunk_id="doc2_c0001",
             content="Microsoft revenue reached $61.9 billion in Q3 2024, up 17% "
-                    "year-over-year. Azure revenue grew 31% in constant currency.",
+            "year-over-year. Azure revenue grew 31% in constant currency.",
             document_id="doc2",
             document_title="MSFT Q3 2024 Earnings",
             source_path="/data/MSFT_Q3_2024.txt",
@@ -144,7 +143,7 @@ def sample_chunks():
         Chunk(
             chunk_id="doc2_c0002",
             content="Microsoft operating margin was 44.6%, up from 41.5% in the "
-                    "prior year. Cloud revenue grew 23% to $35.1 billion.",
+            "prior year. Cloud revenue grew 23% to $35.1 billion.",
             document_id="doc2",
             document_title="MSFT Q3 2024 Earnings",
             source_path="/data/MSFT_Q3_2024.txt",
