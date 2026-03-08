@@ -1,0 +1,57 @@
+/* AlphaResearch — Custom Streamlit Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+.stApp { font-family: 'DM Sans', sans-serif; }
+
+/* Sidebar */
+[data-testid="stSidebar"] { background-color: #0a0f1c; }
+[data-testid="stSidebar"] * { color: #e2e8f0 !important; }
+
+/* Headers */
+.main-header {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.25rem;
+}
+.sub-header { color: #94a3b8; font-size: 1rem; margin-bottom: 2rem; }
+
+/* Citation badges */
+.citation-badge {
+    display: inline-block;
+    background: rgba(102, 126, 234, 0.15);
+    color: #667eea;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Buttons */
+.stButton > button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+}
+.stButton > button:hover { opacity: 0.9; }
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    border: 2px dashed #334155;
+    border-radius: 12px;
+}
+
+/* Hide Streamlit branding */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }

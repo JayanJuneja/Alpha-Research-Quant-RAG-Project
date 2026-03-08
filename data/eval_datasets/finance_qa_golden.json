@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What was Apple's total revenue in FY2024?",
+    "ground_truth": "Apple's total revenue in FY2024 was $394.3 billion, representing a 2% increase from the prior year.",
+    "metadata": {"company": "AAPL", "type": "factual"}
+  },
+  {
+    "question": "What was Apple's gross margin in FY2024?",
+    "ground_truth": "Apple's gross margin improved to 46.6% in FY2024, driven by favorable product mix and supply chain efficiencies.",
+    "metadata": {"company": "AAPL", "type": "metric"}
+  },
+  {
+    "question": "How much did Apple return to shareholders in FY2024?",
+    "ground_truth": "Apple returned $90 billion to shareholders through dividends and share repurchases during fiscal year 2024.",
+    "metadata": {"company": "AAPL", "type": "factual"}
+  },
+  {
+    "question": "What was Microsoft's revenue in Q3 2024?",
+    "ground_truth": "Microsoft's revenue reached $61.9 billion in Q3 2024, up 17% year-over-year.",
+    "metadata": {"company": "MSFT", "type": "factual"}
+  },
+  {
+    "question": "How fast did Azure revenue grow in Q3 2024?",
+    "ground_truth": "Azure revenue grew 31% in constant currency terms during Q3 2024.",
+    "metadata": {"company": "MSFT", "type": "metric"}
+  },
+  {
+    "question": "Compare Apple and Microsoft's operating margins.",
+    "ground_truth": "Microsoft's operating margin was 44.6% in Q3 2024, while Apple's gross margin was 46.6% in FY2024. Note these are different margin types and time periods.",
+    "metadata": {"type": "comparison"}
+  },
+  {
+    "question": "What are the key risk factors for NVIDIA?",
+    "ground_truth": "NVIDIA's key risk factors include supply chain concentration and export restrictions to China that could impact future growth.",
+    "metadata": {"company": "NVDA", "type": "qualitative"}
+  },
+  {
+    "question": "What was NVIDIA's total revenue in FY2025?",
+    "ground_truth": "NVIDIA's total revenue was $130.5 billion for fiscal year 2025, with Data Center segment generating $115.2 billion.",
+    "metadata": {"company": "NVDA", "type": "factual"}
+  },
+  {
+    "question": "What was NVIDIA's year-over-year revenue growth?",
+    "ground_truth": "NVIDIA's year-over-year revenue growth was 114%, with Data Center revenue growing 142%.",
+    "metadata": {"company": "NVDA", "type": "metric"}
+  },
+  {
+    "question": "What was Microsoft's diluted EPS in Q3 2024?",
+    "ground_truth": "Microsoft's diluted EPS was $2.94 in Q3 2024.",
+    "metadata": {"company": "MSFT", "type": "metric"}
+  },
+  {
+    "question": "How did Microsoft's cloud revenue perform?",
+    "ground_truth": "Microsoft's cloud revenue grew 23% to $35.1 billion in Q3 2024, driven primarily by Azure growth.",
+    "metadata": {"company": "MSFT", "type": "factual"}
+  },
+  {
+    "question": "Which company had higher revenue growth - Microsoft or NVIDIA?",
+    "ground_truth": "NVIDIA had significantly higher revenue growth at 114% year-over-year compared to Microsoft's 17% growth in Q3 2024.",
+    "metadata": {"type": "comparison"}
+  }
+]
