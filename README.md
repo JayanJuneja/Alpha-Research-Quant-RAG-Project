@@ -261,5 +261,5 @@ MIT License — see [LICENSE](LICENSE) for details.
 ---
 
 <p align="center">
-  Built by <a href="https://github.com/jayan">Jayan</a> · Quantitative Finance × AI/ML
+  Built by <a href="https://github.com/jayan">JayanJuneja</a> · Quantitative Finance × AI/ML
 </p>
