@@ -53,9 +53,13 @@ def json_formatter(record: dict[str, Any]) -> str:
 
     extra = record.get("extra", {})
     if extra:
-        log_entry["extra"] = {k: v for k, v in extra.items() if k != "correlation_id"}
+        log_entry["extra"] = {
+            k: v for k, v in extra.items() if k not in ("correlation_id", "json_line")
+        }
 
-    return json.dumps(log_entry) + "\n"
+    # loguru treats the returned string as a template, so hand it the finished line as a field
+    record["extra"]["json_line"] = json.dumps(log_entry, default=str)
+    return "{extra[json_line]}\n"
 
 
 def text_formatter(record: dict[str, Any]) -> str:

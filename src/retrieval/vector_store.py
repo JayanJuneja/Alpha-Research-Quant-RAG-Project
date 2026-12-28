@@ -119,6 +119,7 @@ class VectorStore:
         query: str,
         top_k: int | None = None,
         threshold: float | None = None,
+        only: list[int] | None = None,
     ) -> list[tuple[Chunk, float]]:
         """
         Search for the most relevant chunks given a query.
@@ -127,6 +128,7 @@ class VectorStore:
             query: Search query text.
             top_k: Number of results to return.
             threshold: Minimum similarity score (0-1).
+            only: Restrict the search to these vector positions.
 
         Returns:
             List of (Chunk, score) tuples, sorted by relevance.
@@ -141,7 +143,12 @@ class VectorStore:
         query_embedding = self.embed_texts([query])
         k = min(top_k, self.size)
 
-        scores, indices = self.index.search(query_embedding, k)
+        params = None
+        if only is not None:
+            import faiss
+
+            params = faiss.SearchParameters(sel=faiss.IDSelectorBatch(only))
+        scores, indices = self.index.search(query_embedding, k, params=params)
 
         results: list[tuple[Chunk, float]] = []
         for score, idx in zip(scores[0], indices[0]):
@@ -216,6 +223,11 @@ class VectorStore:
         self._chunks = []
         self._id_map = {}
         logger.info("Vector store cleared")
+
+    @property
+    def chunks(self) -> list[Chunk]:
+        """The stored chunks, in vector order (not a copy)."""
+        return self._chunks
 
     def get_all_chunks(self) -> list[Chunk]:
         """Get all stored chunks."""

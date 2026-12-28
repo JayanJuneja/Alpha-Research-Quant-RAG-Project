@@ -52,7 +52,7 @@ class MetricExtractor:
     REVENUE_PATTERNS = [
         re.compile(
             r"(?:total\s+)?(?:net\s+)?(?:revenue|sales|net\s+sales)"
-            r"[^$\d]*[\$]?\s*([\d,]+(?:\.\d+)?)\s*(?:million|billion|M|B)?",
+            r"(?:(?:FY|fiscal\s+(?:year\s+)?|Q[1-4]\s+)\d{4}|[^$\d])*[\$]?\s*([\d,]+(?:\.\d+)?)\s*(?:million|billion|M|B)?",
             re.IGNORECASE,
         ),
     ]

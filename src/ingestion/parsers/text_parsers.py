@@ -129,7 +129,7 @@ class MarkdownParser(BaseParser):
             sections.append(
                 DocumentSection(
                     content=f"{title}\n\n{body}" if body else title,
-                    section_type="header" if len(hashes) <= 2 else "body",
+                    section_type="body" if body else "header",
                     section_title=title.strip(),
                 )
             )

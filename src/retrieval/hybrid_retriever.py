@@ -16,6 +16,7 @@ Why hybrid matters for finance:
 - Reranking with a cross-encoder gives the final precision boost
 """
 
+import re
 from dataclasses import dataclass
 
 import numpy as np
@@ -24,9 +25,16 @@ from rank_bm25 import BM25Okapi
 from config.logging_config import get_logger
 from config.settings import settings
 from src.ingestion.chunking.chunkers import Chunk
+from src.ingestion.enrichment.financial_statements import number_density, statements_for_query
+from src.retrieval.query_filter import scope_chunks
 from src.retrieval.vector_store import VectorStore
 
 logger = get_logger(__name__)
+
+STOPWORDS = frozenset(
+    "a an and are as at be by did do does for from had has have how if in is it its "
+    "of on or s that the their there this to was we were what when which who with you your".split()
+)
 
 
 @dataclass
@@ -63,31 +71,47 @@ class BM25Retriever:
     def build_index(self, chunks: list[Chunk]) -> None:
         """Build BM25 index from chunks."""
         self._chunks = chunks
-        tokenized = [self._tokenize(c.content) for c in chunks]
+        tokenized = [self._tokenize(c.to_retrieval_text()) for c in chunks]
         self._index = BM25Okapi(tokenized)
         logger.info(f"Built BM25 index with {len(chunks)} documents")
 
-    def search(self, query: str, top_k: int = 20) -> list[tuple[Chunk, float]]:
-        """Search using BM25 scoring."""
+    def search(
+        self, query: str, top_k: int = 20, only: list[int] | None = None
+    ) -> list[tuple[Chunk, float]]:
+        """Search using BM25 scoring, optionally restricted to some chunk positions."""
         if self._index is None or not self._chunks:
             return []
 
         tokens = self._tokenize(query)
-        scores = self._index.get_scores(tokens)
+        if only is None:
+            positions = np.arange(len(self._chunks))
+            scores = self._index.get_scores(tokens)
+        else:
+            positions = np.asarray(only)
+            scores = np.asarray(self._index.get_batch_scores(tokens, only))
 
         # Get top-k indices
-        top_indices = np.argsort(scores)[::-1][:top_k]
+        top = np.argsort(scores)[::-1][:top_k]
 
         results = []
-        for idx in top_indices:
-            if scores[idx] > 0:
-                results.append((self._chunks[idx], float(scores[idx])))
+        for i in top:
+            if scores[i] > 0:
+                results.append((self._chunks[positions[i]], float(scores[i])))
 
         return results
 
     def _tokenize(self, text: str) -> list[str]:
-        """Simple whitespace + lowercase tokenization."""
-        return text.lower().split()
+        """
+        Lowercase words and numbers, without punctuation, stopwords or plural "s".
+
+        Splitting on spaces alone left "revenue?" and "3m's" as terms that match nothing.
+        """
+        tokens = re.findall(r"[a-z]+|\d+(?:[.,]\d+)*[a-z]*", text.lower())
+        return [
+            t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+            for t in tokens
+            if t not in STOPWORDS
+        ]
 
 
 class CrossEncoderReranker:
@@ -138,7 +162,7 @@ class CrossEncoderReranker:
             return []
 
         # Create query-document pairs for cross-encoder
-        pairs = [(query, chunk.content) for chunk, _ in results]
+        pairs = [(query, chunk.to_retrieval_text()) for chunk, _ in results]
 
         # Score all pairs
         scores = self.model.predict(pairs)
@@ -211,14 +235,17 @@ class HybridRetriever:
         top_k = top_k or settings.retrieval.top_k
         rerank_top_k = rerank_top_k or settings.retrieval.rerank_top_k
 
+        # 0. Keep to the filings the question names, if it names any
+        scope = scope_chunks(query, self.vector_store.chunks)
+
         # 1. Dense retrieval
-        dense_results = self.vector_store.search(query, top_k=top_k)
+        dense_results = self.vector_store.search(query, top_k=top_k, only=scope)
 
         # 2. Sparse retrieval (build BM25 on first call if needed)
         if not self._bm25_built:
             self.build_index()
 
-        sparse_results = self.bm25.search(query, top_k=top_k)
+        sparse_results = self.bm25.search(query, top_k=top_k, only=scope)
 
         # 3. Reciprocal Rank Fusion
         fused = self._reciprocal_rank_fusion(
@@ -245,6 +272,13 @@ class HybridRetriever:
             final_results = fused[:rerank_top_k]
             method = "hybrid"
 
+        # 5. Put the statement a figure or ratio comes from in front
+        statements = self._statement_chunks(query, scope)[: max(rerank_top_k - 2, 0)]
+        if statements:
+            ids = {chunk.chunk_id for chunk, _ in statements}
+            others = [r for r in final_results if r[0].chunk_id not in ids]
+            final_results = (statements + others)[:rerank_top_k]
+
         # Convert to RetrievalResult objects
         return [
             RetrievalResult(
@@ -255,6 +289,61 @@ class HybridRetriever:
             )
             for i, (chunk, score) in enumerate(final_results)
         ]
+
+    def _statement_chunks(self, query: str, scope: list[int] | None) -> list[tuple[Chunk, float]]:
+        """
+        The financial statements the question needs, one page each (two if it runs over).
+
+        Only when the question names a company: otherwise there is no telling
+        whose balance sheet to show. Annual reports win over quarterly ones,
+        and later filings over earlier ones.
+        """
+        needed = statements_for_query(query)
+        if scope is None or not needed:
+            return []
+
+        chunks = [self.vector_store.chunks[i] for i in scope]
+        found = []
+        for name in needed:
+            pages = [c for c in chunks if c.metadata.get("statement") == name]
+            if not pages:
+                continue
+            best = max(
+                pages,
+                key=lambda c: (
+                    c.filing_type == "10-K",
+                    c.fiscal_period,
+                    self._statements_nearby(c, chunks),
+                    number_density(c.content),
+                ),
+            )
+            # A long balance sheet can run over two pages
+            neighbours = [
+                c
+                for c in pages
+                if c.document_id == best.document_id
+                and abs((c.page_number or 0) - (best.page_number or 0)) <= 1
+            ]
+            found.extend((c, 1.0) for c in neighbours)
+        return found
+
+    @staticmethod
+    def _statements_nearby(page: Chunk, chunks: list[Chunk]) -> int:
+        """
+        How many kinds of statement sit within four pages of this one.
+
+        The main statements are printed together. A segment or parent-only
+        balance sheet elsewhere in the filing usually stands alone.
+        """
+        return len(
+            {
+                c.metadata["statement"]
+                for c in chunks
+                if c.metadata.get("statement")
+                and c.document_id == page.document_id
+                and abs((c.page_number or 0) - (page.page_number or 0)) <= 4
+            }
+        )
 
     def _reciprocal_rank_fusion(
         self,

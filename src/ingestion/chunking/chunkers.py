@@ -11,7 +11,7 @@ that splitting a financial table in half destroys information.
 """
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from config.logging_config import get_logger
@@ -197,6 +197,7 @@ class FinancialChunker(BaseChunker):
     Finance-aware chunker that respects document structure.
 
     Key behaviors:
+    - Balance sheets, income and cash flow statements are one chunk each
     - Tables are NEVER split — a financial table split in half is useless
     - Section headers stay with their content
     - Footnotes are kept intact
@@ -211,8 +212,15 @@ class FinancialChunker(BaseChunker):
         """Chunk document with financial structure awareness."""
         all_chunks: list[Chunk] = []
         chunk_index = 0
+        header = ""
 
         for section in document.sections:
+            # A header is not a chunk of its own: it becomes the title of what follows
+            if section.section_type == "header":
+                header = " ".join(section.content.split())[:120]
+                continue
+            if header and not section.section_title:
+                section = replace(section, section_title=header)
             section_chunks = self._chunk_section(section, document, chunk_index)
             all_chunks.extend(section_chunks)
             chunk_index += len(section_chunks)
@@ -236,11 +244,12 @@ class FinancialChunker(BaseChunker):
         """Chunk a single section based on its type."""
         if section.section_type == "table":
             return self._chunk_table(section, document, start_index)
+        elif section.section_type == "statement":
+            chunk = self._create_chunk(section.content, document, start_index, 0, section)
+            chunk.metadata["statement"] = section.metadata["statement"]
+            return [chunk]
         elif section.section_type == "footnote":
             return self._chunk_footnote(section, document, start_index)
-        elif section.section_type == "header":
-            # Headers are metadata — attach to next chunk, don't chunk alone
-            return []
         else:
             return self._chunk_body(section, document, start_index)
 

@@ -11,6 +11,8 @@ from pathlib import Path
 import fitz  # PyMuPDF
 
 from config.logging_config import get_logger
+from src.ingestion.enrichment.filing_metadata import extract_filing_metadata
+from src.ingestion.enrichment.financial_statements import detect_statement
 from src.ingestion.parsers.base_parser import (
     BaseParser,
     DocumentMetadata,
@@ -32,6 +34,11 @@ HEADER_PATTERN = re.compile(
     re.IGNORECASE | re.MULTILINE,
 )
 PAGE_HEADER_FOOTER = re.compile(r"^(?:Page\s+\d+|Table of Contents|\d+\s*$)", re.MULTILINE)
+
+
+def _squeeze(match: re.Match) -> str:
+    """Collapse a run of blanks to one space, and blank lines to one line break."""
+    return "\n" if "\n" in match.group(0) else " "
 
 
 class PDFParser(BaseParser):
@@ -90,14 +97,19 @@ class PDFParser(BaseParser):
     def _extract_metadata(self, doc: fitz.Document, path: Path) -> DocumentMetadata:
         """Extract PDF metadata."""
         pdf_meta = doc.metadata or {}
+        cover = "\n".join(doc[i].get_text() for i in range(min(2, len(doc))))
+        filing = extract_filing_metadata(cover)
 
         return DocumentMetadata(
             source_path=str(path),
             document_type=DocumentType.PDF,
-            title=pdf_meta.get("title", path.stem),
+            title=pdf_meta.get("title") or path.stem,
             author=pdf_meta.get("author", ""),
             page_count=len(doc),
             file_size_bytes=path.stat().st_size,
+            company_name=filing.company_name,
+            filing_type=filing.filing_type,
+            fiscal_period=filing.fiscal_period,
         )
 
     def _extract_sections(self, doc: fitz.Document) -> list[DocumentSection]:
@@ -106,8 +118,21 @@ class PDFParser(BaseParser):
 
         for page_num in range(len(doc)):
             page = doc.load_page(page_num)
-            page_sections = self._process_page(page, page_num + 1)
-            sections.extend(page_sections)
+            page_text = page.get_text()
+            statement = detect_statement(page_text)
+            if statement:
+                # Keep a balance sheet, income or cash flow statement in one piece
+                sections.append(
+                    DocumentSection(
+                        content=re.sub(r"[^\S\n]+|\n(?:[^\S\n]*\n)+", _squeeze, page_text).strip(),
+                        section_type="statement",
+                        page_number=page_num + 1,
+                        section_title=statement,
+                        metadata={"statement": statement},
+                    )
+                )
+                continue
+            sections.extend(self._process_page(page, page_num + 1))
 
         return self._merge_adjacent_sections(sections)
 
@@ -177,7 +202,7 @@ class PDFParser(BaseParser):
     def _classify_block(self, text: str, block: dict) -> str:
         """Classify a text block as header, table, footnote, or body."""
         # Check for section headers
-        if HEADER_PATTERN.match(text):
+        if HEADER_PATTERN.match(text) and len(text) < 200:
             return "header"
 
         # Check for tables (high density of numbers and financial terms)

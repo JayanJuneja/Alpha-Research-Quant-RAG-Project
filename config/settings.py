@@ -75,8 +75,8 @@ class ChunkingSettings(BaseSettings):
     """Document chunking configuration."""
 
     strategy: Literal["recursive", "semantic", "financial"] = "financial"
-    chunk_size: int = Field(default=512, ge=128, le=4096)
-    chunk_overlap: int = Field(default=64, ge=0, le=512)
+    chunk_size: int = Field(default=1000, ge=128, le=4096)
+    chunk_overlap: int = Field(default=150, ge=0, le=512)
     min_chunk_size: int = Field(default=50, ge=10)
     preserve_tables: bool = True
     preserve_footnotes: bool = True
