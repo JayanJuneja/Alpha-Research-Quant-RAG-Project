@@ -45,3 +45,4 @@ docker-compose.override.yml
 # Notebooks
 .ipynb_checkpoints/
 logs/*.log*
+data/financebench/

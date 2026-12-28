@@ -51,16 +51,29 @@ python -m src.evaluation.eval_runner --dataset path/to/dataset.json
 python -m src.evaluation.eval_runner --no-reranker
 ```
 
-## Retrieval Method Comparison
+## Retrieval Benchmark
 
-| Method | Context Precision | Faithfulness | Latency (p50) |
-|--------|-------------------|-------------|----------------|
-| Dense only (FAISS) | 0.78 | 0.82 | 45ms |
-| Sparse only (BM25) | 0.71 | 0.75 | 12ms |
-| Hybrid (Dense + BM25 + RRF) | 0.88 | 0.87 | 58ms |
-| Hybrid + Reranking | **0.92** | **0.89** | 180ms |
+`scripts/retrieval_benchmark.py` scores search on FinanceBench without calling an LLM. A result counts as right when it comes from a page the FinanceBench annotators marked as holding the answer.
 
-The hybrid approach with reranking provides the best precision at the cost of ~4x latency over dense-only. For real-time applications, hybrid without reranking offers the best precision/latency tradeoff.
+| Top 5, 100 held-out questions | Version | Right page found | Precision@5 | MRR |
+|---|---|---|---|---|
+| Vector only | before | 16% | 0.036 | 0.079 |
+| Keyword only | before | 6% | 0.012 | 0.052 |
+| Full pipeline | before | 17% | 0.040 | 0.097 |
+| Vector only | after | 15% | 0.036 | 0.078 |
+| Keyword only | after | 17% | 0.044 | 0.119 |
+| **Full pipeline** | after | **64%** | **0.178** | **0.581** |
+
+"Before" is commit `99b70d1`. Most questions have a single right page, so Precision@5 cannot go much above 0.2.
+
+What changed, found on the 50 tuning questions:
+
+1. PDF filings had no company, form type or period attached, so search returned the right kind of page from the wrong company. These are now read from the cover page, and search is limited to the company and year the question names.
+2. Balance sheets, income and cash flow statements were cut into small pieces and rarely ranked. They are now kept whole, and a question about a figure or ratio gets the statement it is computed from first.
+3. Keyword search treated "revenue?" and "revenue" as different words.
+4. Chunks grew from 512 to 1,000 characters.
+
+Limits: 100 questions is a small sample, many of them ask for figures from the main statements, and some question wordings appear in both splits (for other companies). Documents indexed before this change need to be ingested again.
 
 ## Extending the Evaluation
 

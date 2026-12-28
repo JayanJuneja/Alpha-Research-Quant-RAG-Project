@@ -1,0 +1,2403 @@
+{
+ "benchmark": "FinanceBench (open-source sample)",
+ "split": "test",
+ "questions": 100,
+ "companies": 23,
+ "filings_in_index": 84,
+ "chunks_in_index": 94361,
+ "top_k": 5,
+ "summary": {
+  "vector_only": {
+   "hit_rate": {
+    "mean": 0.16,
+    "ci95": [
+     0.09,
+     0.23
+    ]
+   },
+   "precision": {
+    "mean": 0.036,
+    "ci95": [
+     0.02,
+     0.054
+    ]
+   },
+   "mrr": {
+    "mean": 0.079,
+    "ci95": [
+     0.041,
+     0.123
+    ]
+   },
+   "page_recall": {
+    "mean": 0.155,
+    "ci95": [
+     0.09,
+     0.23
+    ]
+   }
+  },
+  "keyword_only": {
+   "hit_rate": {
+    "mean": 0.06,
+    "ci95": [
+     0.02,
+     0.11
+    ]
+   },
+   "precision": {
+    "mean": 0.012,
+    "ci95": [
+     0.004,
+     0.022
+    ]
+   },
+   "mrr": {
+    "mean": 0.052,
+    "ci95": [
+     0.013,
+     0.1
+    ]
+   },
+   "page_recall": {
+    "mean": 0.06,
+    "ci95": [
+     0.02,
+     0.11
+    ]
+   }
+  },
+  "full_pipeline": {
+   "hit_rate": {
+    "mean": 0.17,
+    "ci95": [
+     0.1,
+     0.25
+    ]
+   },
+   "precision": {
+    "mean": 0.04,
+    "ci95": [
+     0.024,
+     0.058
+    ]
+   },
+   "mrr": {
+    "mean": 0.097,
+    "ci95": [
+     0.052,
+     0.148
+    ]
+   },
+   "page_recall": {
+    "mean": 0.16,
+    "ci95": [
+     0.095,
+     0.235
+    ]
+   }
+  }
+ },
+ "per_question": [
+  {
+   "id": "financebench_id_03029",
+   "company": "3M",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04672",
+   "company": "3M",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00499",
+   "company": "3M",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01226",
+   "company": "3M",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01865",
+   "company": "3M",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00807",
+   "company": "3M",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00941",
+   "company": "3M",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01858",
+   "company": "3M",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02987",
+   "company": "Activision Blizzard",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_07966",
+   "company": "Activision Blizzard",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04735",
+   "company": "Adobe",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_07507",
+   "company": "Adobe",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03856",
+   "company": "Adobe",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00438",
+   "company": "Adobe",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00591",
+   "company": "Adobe",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01319",
+   "company": "AES Corporation",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00540",
+   "company": "AES Corporation",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_10420",
+   "company": "AES Corporation",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00476",
+   "company": "American Express",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01028",
+   "company": "American Express",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00723",
+   "company": "American Express",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00720",
+   "company": "American Express",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01351",
+   "company": "American Express",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01964",
+   "company": "American Express",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01981",
+   "company": "American Express",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02608",
+   "company": "Best Buy",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04417",
+   "company": "Best Buy",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00685",
+   "company": "Best Buy",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01077",
+   "company": "Best Buy",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01275",
+   "company": "Best Buy",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00288",
+   "company": "Best Buy",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_00460",
+   "company": "Best Buy",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01902",
+   "company": "Best Buy",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04660",
+   "company": "Block",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03838",
+   "company": "Block",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_07661",
+   "company": "Block",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03473",
+   "company": "Coca-Cola",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_09724",
+   "company": "Coca-Cola",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_06272",
+   "company": "Coca-Cola",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 0.5
+   }
+  },
+  {
+   "id": "financebench_id_10130",
+   "company": "Corning",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02981",
+   "company": "Corning",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01346",
+   "company": "Corning",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00005",
+   "company": "Corning",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04209",
+   "company": "Costco",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_05915",
+   "company": "CVS Health",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00790",
+   "company": "CVS Health",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01107",
+   "company": "CVS Health",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01244",
+   "company": "CVS Health",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_00839",
+   "company": "Foot Locker",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_00822",
+   "company": "Foot Locker",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_04103",
+   "company": "General Mills",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03471",
+   "company": "General Mills",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04854",
+   "company": "General Mills",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_10136",
+   "company": "General Mills",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00956",
+   "company": "Johnson & Johnson",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00669",
+   "company": "Johnson & Johnson",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00711",
+   "company": "Johnson & Johnson",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00651",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01484",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01488",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_01490",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_01491",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.2,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.25,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.4,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_01487",
+   "company": "Johnson & Johnson",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00299",
+   "company": "JPMorgan",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02119",
+   "company": "JPMorgan",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00206",
+   "company": "JPMorgan",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00394",
+   "company": "JPMorgan",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02049",
+   "company": "JPMorgan",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_10499",
+   "company": "Kraft Heinz",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04412",
+   "company": "Lockheed Martin",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 0.5
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 0.5
+   }
+  },
+  {
+   "id": "financebench_id_03031",
+   "company": "Lockheed Martin",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_03718",
+   "company": "Lockheed Martin",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.2,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_04171",
+   "company": "MGM Resorts",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_03849",
+   "company": "MGM Resorts",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01254",
+   "company": "MGM Resorts",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00382",
+   "company": "MGM Resorts",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.25,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_01911",
+   "company": "MGM Resorts",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01912",
+   "company": "MGM Resorts",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00407",
+   "company": "MGM Resorts",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04458",
+   "company": "Netflix",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03282",
+   "company": "Netflix",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04302",
+   "company": "Nike",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_03531",
+   "company": "Nike",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04080",
+   "company": "Nike",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_01163",
+   "company": "Nike",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00302",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00702",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02416",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00283",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.5,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.2,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_00724",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_02419",
+   "company": "Pfizer",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.4,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   }
+  },
+  {
+   "id": "financebench_id_00746",
+   "company": "Ulta Beauty",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 1.0,
+    "page_recall": 1.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00521",
+   "company": "Ulta Beauty",
+   "type": "domain-relevant",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.3333333333333333,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00601",
+   "company": "Ulta Beauty",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 1.0,
+    "precision": 0.2,
+    "mrr": 0.2,
+    "page_recall": 1.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00603",
+   "company": "Ulta Beauty",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00605",
+   "company": "Ulta Beauty",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_00606",
+   "company": "Ulta Beauty",
+   "type": "novel-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_06247",
+   "company": "Walmart",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_04784",
+   "company": "Walmart",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  },
+  {
+   "id": "financebench_id_06741",
+   "company": "Walmart",
+   "type": "metrics-generated",
+   "vector_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "keyword_only": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   },
+   "full_pipeline": {
+    "hit_rate": 0.0,
+    "precision": 0.0,
+    "mrr": 0.0,
+    "page_recall": 0.0
+   }
+  }
+ ]
+}

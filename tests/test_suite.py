@@ -357,3 +357,109 @@ class TestChunkDataModel:
         citation = chunk.to_citation()
 
         assert chunk.document_title in citation
+
+
+# =============================================================================
+# Filing Metadata, Statements and Query Scope Tests
+# =============================================================================
+
+
+COVER = """UNITED STATES
+SECURITIES AND EXCHANGE COMMISSION
+FORM 10-K
+For the fiscal year ended December 31, 2022
+Commission file number 1-1234
+ACME ROCKETS, INC.
+(Exact name of registrant as specified in its charter)
+"""
+
+BALANCE_SHEET_PAGE = "Acme Rockets, Inc.\nConsolidated Balance Sheets\n(in millions)\n" + "\n".join(
+    f"Row {i}\n{i},100\n{i},200" for i in range(1, 20)
+)
+
+
+class TestFilingMetadata:
+    """Tests for reading the cover page."""
+
+    def test_reads_cover_page(self):
+        from src.ingestion.enrichment.filing_metadata import extract_filing_metadata
+
+        meta = extract_filing_metadata(COVER)
+        assert meta.company_name == "ACME ROCKETS, INC."
+        assert meta.filing_type == "10-K"
+        assert meta.fiscal_period == "FY2022"
+
+    def test_year_ending_in_early_january(self):
+        from src.ingestion.enrichment.filing_metadata import extract_filing_metadata
+
+        meta = extract_filing_metadata(COVER.replace("December 31, 2022", "January 1, 2023"))
+        assert meta.fiscal_period == "FY2022"
+
+    def test_reads_earnings_release(self):
+        from src.ingestion.enrichment.filing_metadata import extract_filing_metadata
+
+        meta = extract_filing_metadata("Acme Reports Second-Quarter 2023 Results\nSales rose.")
+        assert (meta.company_name, meta.fiscal_period) == ("Acme", "Second quarter 2023")
+
+    def test_unknown_document_stays_empty(self):
+        from src.ingestion.enrichment.filing_metadata import extract_filing_metadata
+
+        assert extract_filing_metadata("Meeting notes from Tuesday").company_name == ""
+
+
+class TestFinancialStatements:
+    """Tests for spotting statements in filings and in questions."""
+
+    def test_detects_balance_sheet(self):
+        from src.ingestion.enrichment.financial_statements import detect_statement
+
+        assert detect_statement(BALANCE_SHEET_PAGE + "\nTotal assets\n5,000") == "Balance Sheet"
+
+    def test_ignores_index_and_prose(self):
+        from src.ingestion.enrichment.financial_statements import detect_statement
+
+        rows = "\nTotal assets\n" + "\n".join(str(i) for i in range(40))
+        assert detect_statement("Index to the Statements\nBalance Sheets" + rows) == ""
+        assert detect_statement("Changes in our balance sheet are below" + rows) == ""
+
+    def test_maps_ratios_to_statements(self):
+        from src.ingestion.enrichment.financial_statements import statements_for_query
+
+        assert statements_for_query("What is Acme's quick ratio?") == ["Balance Sheet"]
+        assert statements_for_query("FY2022 capex for Acme?") == ["Cash Flow Statement"]
+        assert statements_for_query("Who sits on the board?") == []
+
+
+class TestQueryScope:
+    """Tests for limiting search to the filings a question names."""
+
+    def test_company_and_year(self, sample_chunks):
+        from dataclasses import replace
+
+        from src.retrieval.query_filter import scope_chunks
+
+        older = replace(sample_chunks[0], chunk_id="old", fiscal_period="FY2022")
+        chunks = [*sample_chunks, older]
+        assert scope_chunks("What was Apple's FY2024 revenue?", chunks) == [0, 1]
+        assert scope_chunks("What was Apple's revenue?", chunks) == [0, 1, 4]
+        assert scope_chunks("What was Apple's revenue in FY2019?", chunks) == [0, 1, 4]
+
+    def test_no_company_searches_everything(self, sample_chunks):
+        from src.retrieval.query_filter import scope_chunks
+
+        assert scope_chunks("Which company grew fastest?", sample_chunks) is None
+
+    def test_unknown_company_chunks_stay_in(self, sample_chunks):
+        from dataclasses import replace
+
+        from src.retrieval.query_filter import scope_chunks
+
+        chunks = [*sample_chunks, replace(sample_chunks[0], chunk_id="x", company_name="")]
+        assert 4 in scope_chunks("What was Microsoft's revenue?", chunks)
+
+    def test_initials_and_joined_names(self):
+        from src.retrieval.query_filter import _mentions
+
+        assert _mentions("AMD's margin", "ADVANCED MICRO DEVICES, INC.")
+        assert _mentions("CocaCola dividends", "COCA COLA CO")
+        assert not _mentions("the best margin", "BEST BUY CO., INC.")

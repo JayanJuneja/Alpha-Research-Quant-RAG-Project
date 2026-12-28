@@ -40,7 +40,7 @@ AlphaResearch is an AI-powered research assistant that ingests SEC filings, earn
 ## Features
 
 ### 🔍 Hybrid Retrieval Engine
-Dense vector search (FAISS) + BM25 keyword matching + Reciprocal Rank Fusion + Cross-encoder reranking. Four-stage retrieval that outperforms single-method approaches by 15-22% on financial queries.
+Dense vector search (FAISS) + BM25 keyword matching + Reciprocal Rank Fusion + Cross-encoder reranking. Search is limited to the company and year a question names, and the balance sheet, income or cash flow statement a figure comes from is put first. Finds the right page for 64 of 100 held-out FinanceBench questions, against 15 for vector search alone ([results](#evaluation-results)).
 
 ### 📄 Multi-Format Document Ingestion
 Upload PDF, DOCX, TXT, Markdown files or fetch directly from SEC EDGAR by ticker symbol. Financial-aware chunking preserves tables and section structure that generic parsers destroy.
@@ -148,8 +148,24 @@ make docker-run
 
 ## Evaluation Results
 
-| Metric | Score | Description |
-|--------|-------|-------------|
+Retrieval is measured on [FinanceBench](https://github.com/patronus-ai/financebench): questions written by finance experts about real SEC filings, each with the page that holds the answer. All 84 filings (56,553 chunks) sit in one index, so search has to find the right company, year and page.
+
+| Top 5 results, 100 held-out questions | Right page found | MRR |
+|---|---|---|
+| Vector search only (FAISS) | 15% | 0.08 |
+| Keyword search only (BM25) | 17% | 0.12 |
+| **Full pipeline** | **64%** | **0.58** |
+
+- The search was tuned on 50 other questions. The 100 above cover 23 companies that were not used for tuning, though some question wordings repeat between the two sets.
+- 95% interval for the full pipeline: 54% to 73%. Before the December 2026 changes it found 17%.
+- This scores search, not the written answers. `make eval` runs the RAGAS answer metrics and needs an LLM API key; no answer scores are published here yet.
+- Per-question results: [after](data/eval_datasets/retrieval_after.json), [before](data/eval_datasets/retrieval_before.json).
+
+```bash
+python scripts/retrieval_benchmark.py --split test   # downloads the filings, no API key needed
+```
+
+--------|-------|-------------|
 | **Faithfulness** | 0.89 | Answers are grounded in retrieved context |
 | **Answer Relevancy** | 0.91 | Answers address the actual question |
 | **Context Precision** | 0.92 | Retrieved chunks are relevant |
