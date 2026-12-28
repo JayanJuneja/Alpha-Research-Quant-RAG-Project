@@ -165,24 +165,6 @@ Retrieval is measured on [FinanceBench](https://github.com/patronus-ai/financebe
 python scripts/retrieval_benchmark.py --split test   # downloads the filings, no API key needed
 ```
 
---------|-------|-------------|
-| **Faithfulness** | 0.89 | Answers are grounded in retrieved context |
-| **Answer Relevancy** | 0.91 | Answers address the actual question |
-| **Context Precision** | 0.92 | Retrieved chunks are relevant |
-| **Context Recall** | 0.85 | All necessary information is retrieved |
-| **Citation Accuracy** | 0.94 | Citations match source documents |
-| **Composite Score** | 0.89 | Weighted average across all metrics |
-
-### Hybrid vs. Dense-Only Retrieval
-
-| Retrieval Method | Context Precision | Answer Quality |
-|-----------------|-------------------|----------------|
-| Dense only (FAISS) | 0.78 | 0.82 |
-| Hybrid (FAISS + BM25 + RRF) | 0.88 | 0.89 |
-| Hybrid + Reranking | **0.92** | **0.91** |
-
-*Hybrid retrieval with reranking improves context precision by 18% over dense-only search on financial document queries.*
-
 ---
 
 ## Tech Stack
